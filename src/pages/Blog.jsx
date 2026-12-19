@@ -1,62 +1,107 @@
+
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { ThumbsUp, ThumbsDown } from "lucide-react";
 import "./blog.css";
 
-export default function Blog() {
-  const defaultPosts = [
-    {
-      id: 1,
-      title: "Why I Love Building AI Projects",
-      text: "Working on AI-based systems like mammogram cancer detection has taught me how impactful technology can be when applied to healthcare. Combining deep learning with real-world problems is my favorite way to innovate.",
-    },
-    {
-      id: 2,
-      title: "My Thoughts on Design & Aesthetics",
-      text: "I believe design should be a balance between functionality and emotion. Dark themes with minimalist layouts always inspire me to create something that feels personal and futuristic.",
-    },
-    {
-      id: 3,
-      title: "Balancing Tech and Creativity",
-      text: "As someone who codes and dances, I’ve realized creativity isn’t limited to art — it also lives in algorithms. Each project is like choreography for the mind.",
-    },
-    {
-      id: 4,
-      title: "The Beauty of Simple Code",
-      text: "Clean code isn’t just about fewer lines — it’s about clarity. Elegance in code feels like poetry to me — each function should have rhythm and purpose.",
-    },
-  ];
+const DEFAULT_POSTS = [
+  {
+    id: 1,
+    title: "My Journey with MERN Stack",
+    text: "Learning React, Node.js, Express and MongoDB has helped me turn ideas into real-world web applications. Every project improves my development skills.",
+  },
+  {
+    id: 2,
+    title: "Building My LMS Platform",
+    text: "Developed a full-stack LMS with authentication, role-based access and course management. Deploying it helped me understand real-world application development.",
+  },
+  {
+    id: 3,
+    title: "My Experience with Wanderlust",
+    text: "Built a travel listing platform using Node.js, Express, MongoDB and Cloudinary. It improved my understanding of backend development and database management.",
+  },
+  {
+    id: 4,
+    title: "Why I Love DSA",
+    text: "Solving DSA problems in C++ improves my logical thinking and problem-solving skills. I enjoy learning new approaches and writing optimized solutions.",
+  },
+];
 
+export default function Blog() {
   const [posts, setPosts] = useState([]);
 
   useEffect(() => {
-    const savedVotes = JSON.parse(localStorage.getItem("kd_blog_votes") || "{}");
-    const votedByUser = JSON.parse(localStorage.getItem("kd_blog_voted") || "{}");
-    const withVotes = defaultPosts.map((p) => ({
-      ...p,
-      agree: savedVotes[p.id]?.agree || 0,
-      disagree: savedVotes[p.id]?.disagree || 0,
-      userVote: votedByUser[p.id] || null,
-    }));
-    setPosts(withVotes);
+    try {
+      const savedVotes = JSON.parse(
+        localStorage.getItem("kd_blog_votes") || "{}"
+      );
+
+      const votedByUser = JSON.parse(
+        localStorage.getItem("kd_blog_voted") || "{}"
+      );
+
+      const withVotes = DEFAULT_POSTS.map((p) => ({
+        ...p,
+        agree: savedVotes[p.id]?.agree || 0,
+        disagree: savedVotes[p.id]?.disagree || 0,
+        userVote: votedByUser[p.id] || null,
+      }));
+
+      setPosts(withVotes);
+    } catch (error) {
+      console.error("Error loading blog votes:", error);
+
+      setPosts(
+        DEFAULT_POSTS.map((p) => ({
+          ...p,
+          agree: 0,
+          disagree: 0,
+          userVote: null,
+        }))
+      );
+    }
   }, []);
 
   function vote(id, type) {
-    const votedByUser = JSON.parse(localStorage.getItem("kd_blog_voted") || "{}");
+    const votedByUser = JSON.parse(
+      localStorage.getItem("kd_blog_voted") || "{}"
+    );
+
     if (votedByUser[id]) return;
 
     const next = posts.map((p) =>
-      p.id === id ? { ...p, [type]: p[type] + 1, userVote: type } : p
+      p.id === id
+        ? {
+            ...p,
+            [type]: p[type] + 1,
+            userVote: type,
+          }
+        : p
     );
+
     setPosts(next);
 
     const votes = Object.fromEntries(
-      next.map((p) => [p.id, { agree: p.agree, disagree: p.disagree }])
+      next.map((p) => [
+        p.id,
+        {
+          agree: p.agree,
+          disagree: p.disagree,
+        },
+      ])
     );
-    localStorage.setItem("kd_blog_votes", JSON.stringify(votes));
+
+    localStorage.setItem(
+      "kd_blog_votes",
+      JSON.stringify(votes)
+    );
+
     localStorage.setItem(
       "kd_blog_voted",
-      JSON.stringify({ ...votedByUser, [id]: type })
+      JSON.stringify({
+        ...votedByUser,
+        [id]: type,
+      })
     );
   }
 
@@ -73,10 +118,11 @@ export default function Blog() {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6 }}
       >
-        📝 My Blog
+        📝 Developer's Blog
       </motion.h2>
+
       <p className="blog-sub">
-        Personal thoughts, experiences, and reflections — feel free to react!
+        My thoughts, experiences and learnings as a developer.
       </p>
 
       <div className="blog-grid">
@@ -86,13 +132,17 @@ export default function Blog() {
             className="blog-post"
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: idx * 0.15 }}
+            transition={{
+              duration: 0.6,
+              delay: idx * 0.15,
+            }}
             whileHover={{
               scale: 1.02,
               boxShadow: "0 0 20px rgba(255,255,255,0.1)",
             }}
           >
             <h3 className="post-title">{p.title}</h3>
+
             <p className="post-text">{p.text}</p>
 
             <div className="vote-container">
@@ -106,6 +156,7 @@ export default function Blog() {
                 }`}
               >
                 <ThumbsUp size={20} />
+
                 <motion.span
                   key={p.agree}
                   initial={{ opacity: 0, y: -4 }}
@@ -126,6 +177,7 @@ export default function Blog() {
                 }`}
               >
                 <ThumbsDown size={20} />
+
                 <motion.span
                   key={p.disagree}
                   initial={{ opacity: 0, y: -4 }}

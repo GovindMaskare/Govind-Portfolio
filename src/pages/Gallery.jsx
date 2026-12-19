@@ -1,3 +1,4 @@
+
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
@@ -7,7 +8,7 @@ const IMAGES = {
   personal: [
     {
       id: 1,
-      caption: "Lost in the beauty of the misty forest 🌲🌫️",
+      caption: "Lost in the beauty of the misty forest 🌲",
       photos: ["/gallery/matheran.jpg", "/gallery/matheran2.jpg"],
     },
     {
@@ -17,36 +18,22 @@ const IMAGES = {
       photos: ["/gallery/lonawala.jpg", "/gallery/lonawala2.jpg"],
     },
   ],
-  projects: [
-    {
-      id: 1,
-      caption:
-        "It’s an AI-powered tool that understands what someone might be feeling based on their words.",
-      photos: ["/gallery/m.png", "/gallery/m2.jpeg"],
-    },
-    
-    {
-      id: 1,
-      caption:
-        "📂ProfileX - Smart Data Profiler + Preprocessor",
-      photos: ["/gallery/profilex.jpeg", "/gallery/profilex2.jpeg","/gallery/profilex3.jpeg", "/gallery/profilex4.jpeg"],
-    },
-  ],
+
   achievements: [
     {
       id: 1,
-      caption: "Solved 1000 LeetCode questions 🏆!",
-      photos: ["/gallery/leet.jpeg"],
+      caption: "🧠 Think. Code. Solve. Repeat.!",
+      photos: ["/gallery/leet.jpg"],
     },
     {
       id: 2,
-      caption: "Technical Lead at SCET AI Club 🤖",
-      photos: ["/gallery/techlead.png"],
+      caption: "🏆 Winner of Space Innovation Challenge at AXIS'25, VNIT Nagpur!",
+      photos: ["/gallery/certificate.jpg"],
     },
   ],
 };
 
-// ✨ Animation Variants
+// Animation Variants
 const pageVariants = {
   hidden: { opacity: 0, y: 40 },
   visible: {
@@ -63,10 +50,14 @@ const pageVariants = {
 
 const childVariants = {
   hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6 },
+  },
 };
 
-// ✨ Tab Switching Animations
+// Tab Switching Animations
 const tabContentVariants = {
   hidden: { opacity: 0, y: 30, scale: 0.98 },
   visible: {
@@ -75,29 +66,52 @@ const tabContentVariants = {
     scale: 1,
     transition: { duration: 0.5, ease: "easeOut" },
   },
-  exit: { opacity: 0, y: -30, scale: 0.98, transition: { duration: 0.4 } },
+  exit: {
+    opacity: 0,
+    y: -30,
+    scale: 0.98,
+    transition: { duration: 0.4 },
+  },
 };
 
 export default function Gallery() {
   const [tab, setTab] = useState("personal");
-  const [zoom, setZoom] = useState({ img: null, post: null, index: 0 });
+  const [zoom, setZoom] = useState({
+    img: null,
+    post: null,
+    index: 0,
+  });
 
   const openZoom = (post, index) =>
     setZoom({ img: post.photos[index], post, index });
 
-  const closeZoom = () => setZoom({ img: null, post: null, index: 0 });
+  const closeZoom = () =>
+    setZoom({ img: null, post: null, index: 0 });
 
   const nextImage = () => {
     if (!zoom.post) return;
+
     const nextIndex = (zoom.index + 1) % zoom.post.photos.length;
-    setZoom({ ...zoom, img: zoom.post.photos[nextIndex], index: nextIndex });
+
+    setZoom({
+      ...zoom,
+      img: zoom.post.photos[nextIndex],
+      index: nextIndex,
+    });
   };
 
   const prevImage = () => {
     if (!zoom.post) return;
+
     const prevIndex =
-      (zoom.index - 1 + zoom.post.photos.length) % zoom.post.photos.length;
-    setZoom({ ...zoom, img: zoom.post.photos[prevIndex], index: prevIndex });
+      (zoom.index - 1 + zoom.post.photos.length) %
+      zoom.post.photos.length;
+
+    setZoom({
+      ...zoom,
+      img: zoom.post.photos[prevIndex],
+      index: prevIndex,
+    });
   };
 
   return (
@@ -108,14 +122,14 @@ export default function Gallery() {
       animate="visible"
       exit="hidden"
     >
-      {/* 🌟 Title */}
+      {/* Title */}
       <motion.h2 className="gallery-title" variants={childVariants}>
         Gallery
       </motion.h2>
 
-      {/* 🧭 Tabs */}
+      {/* Tabs */}
       <motion.div className="tab-buttons" variants={childVariants}>
-        {["personal", "projects", "achievements"].map((type) => (
+        {["personal", "achievements"].map((type) => (
           <motion.button
             key={type}
             className={`tab ${tab === type ? "active" : ""}`}
@@ -128,10 +142,10 @@ export default function Gallery() {
         ))}
       </motion.div>
 
-      {/* 🖼️ Posts with Animation on Tab Switch */}
+      {/* Gallery Posts */}
       <AnimatePresence mode="wait">
         <motion.div
-          key={tab} // Important for AnimatePresence to detect tab change
+          key={tab}
           className="post-feed"
           variants={tabContentVariants}
           initial="hidden"
@@ -146,6 +160,7 @@ export default function Gallery() {
               whileHover={{ y: -4 }}
             >
               <p className="caption">{post.caption}</p>
+
               <div
                 className={`photo-grid ${
                   post.photos.length > 1 ? "multi" : "single"
@@ -159,7 +174,7 @@ export default function Gallery() {
                     transition={{ type: "spring", stiffness: 250 }}
                     onClick={() => openZoom(post, i)}
                   >
-                    <img src={src} alt="gallery" />
+                    <img src={src} alt="Gallery" />
                   </motion.div>
                 ))}
               </div>
@@ -168,7 +183,7 @@ export default function Gallery() {
         </motion.div>
       </AnimatePresence>
 
-      {/* 🔍 Zoom Overlay */}
+      {/* Zoom Overlay */}
       <AnimatePresence>
         {zoom.img && (
           <motion.div
@@ -181,7 +196,7 @@ export default function Gallery() {
             <motion.img
               key={zoom.img}
               src={zoom.img}
-              alt="zoom"
+              alt="Zoom"
               className="zoom-img"
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
@@ -194,11 +209,13 @@ export default function Gallery() {
                 <button className="nav-btn left" onClick={prevImage}>
                   <ChevronLeft size={32} />
                 </button>
+
                 <button className="nav-btn right" onClick={nextImage}>
                   <ChevronRight size={32} />
                 </button>
               </>
             )}
+
             <button className="close-btn" onClick={closeZoom}>
               <X size={28} />
             </button>

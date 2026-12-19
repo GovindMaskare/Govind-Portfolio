@@ -67,3 +67,8 @@
   gap: 1.5rem;
   justify-content: center; /* ensures icons are centered */
 }
+
+.typing-effect {
+  border-right: none !important;
+  animation: none !important;
+}

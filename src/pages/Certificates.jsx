@@ -1,90 +1,58 @@
+
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { X } from "lucide-react";
 
-// ✅ Certificates data (added URLs for View button)
-const CERTS = {
-  tech: [
-    {
-      title: "Flipkart Hackathon",
-      org: "Flipkart",
-      date: "2022",
-      img: "/certs/flipkart.jpg",
-      link: "/certs/flipkart.jpg",
-    },
-    {
-      title: "Solution Challenge",
-      org: "Google Developers",
-      date: "2023",
-      img: "/certs/hack2skill.png",
-      link: "/certs/hack2skill.png",
-    },
-    {
-      title: "ADira",
-      org: "SCET AI Club",
-      date: "2025",
-      img: "/certs/adira.png",
-      link: "/certs/adira.png",
-    },
-  ],
-  other: [
-    {
-      title: "codathon",
-      org: "SCET tech fest",
-      date: "2025",
-      img: "/certs/codathon.png",
-      link: "/certs/codathon.png",
-    },
-    {
-      title: "bugbuzz",
-      org: "SCET tech fest",
-      date: "2025",
-      img: "/certs/bugbuzz.png",
-      link: "/certs/bugbuzz.png",
-    },
-    {
-      title: "Dataloom",
-      org: "SCET",
-      date: "2024",
-      img: "/certs/dataloom.png",
-      link: "/certs/dataloom.png",
-    },
-  ],
-};
+const CERTS = [
+  {
+    title: "ACM TCET Code Warz '25",
+    org: "Thakur College of Engineering and Technology, Mumbai",
+    date: "2025",
+    achievement: "Participation",
+    img: "/certs/codewarz.webp",
+  },
+  {
+    title: "Space Innovation Challenge",
+    org: "AXIS'25, VNIT Nagpur",
+    date: "2025",
+    achievement: "Winner 🏆",
+    img: "/certs/axis25.webp",
+  },
+  {
+    title: "Hack A Cause – PRERNA 18.0",
+    org: "Ramdeobaba University, Nagpur",
+    date: "23 February 2026",
+    achievement: "Participation",
+    img: "/certs/prerna18.webp",
+  },
+];
 
 export default function Certificates() {
-  const [tab, setTab] = useState("tech");
   const [selectedCert, setSelectedCert] = useState(null);
 
   return (
     <section className="container" style={{ padding: "40px 0" }}>
-      <div className="card" style={{ background: "#111", borderRadius: 12, padding: 24 }}>
-        <h2 style={{ fontSize: "1.8rem", color: "#fff", marginBottom: 4 }}>Certificates 🏅</h2>
-        <p className="lead" style={{ color: "#aaa" }}>
-          Explore my certifications — technical & others.
-        </p>
+      <div
+        className="card"
+        style={{
+          background: "#111",
+          borderRadius: 12,
+          padding: 24,
+        }}
+      >
+        <h2
+          style={{
+            fontSize: "1.8rem",
+            color: "#fff",
+            marginBottom: 4,
+          }}
+        >
+          Certificates & Achievements 🏅
+        </h2>
 
-        {/* Tabs */}
-        <div style={{ display: "flex", gap: 10, marginTop: 16 }}>
-          {["tech", "other"].map((t) => (
-            <button
-              key={t}
-              onClick={() => setTab(t)}
-              className={tab === t ? "tab active" : "tab"}
-              style={{
-                padding: "8px 18px",
-                borderRadius: 8,
-                border: "none",
-                cursor: "pointer",
-                background: tab === t ? "#007bff" : "#333",
-                color: "#fff",
-                fontWeight: 500,
-                transition: "0.3s",
-              }}
-            >
-              {t === "tech" ? "Tech" : "Others"}
-            </button>
-          ))}
-        </div>
+        <p className="lead" style={{ color: "#aaa" }}>
+          Events, hackathons and achievements I've been part of.
+        </p>
 
         {/* Certificates Grid */}
         <div
@@ -96,65 +64,98 @@ export default function Certificates() {
             gap: 20,
           }}
         >
-          <AnimatePresence mode="wait">
-            {CERTS[tab].map((c, idx) => (
-              <motion.div
-                key={c.title}
-                className="cert card"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.4, delay: idx * 0.1 }}
-                whileHover={{
-                  scale: 1.03,
-                  boxShadow: "0 0 15px rgba(0, 123, 255, 0.4)",
-                }}
+          {CERTS.map((c, idx) => (
+            <motion.div
+              key={c.title}
+              className="cert card"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: idx * 0.1 }}
+              whileHover={{
+                y: -5,
+                boxShadow: "0 0 15px rgba(0, 123, 255, 0.3)",
+              }}
+              style={{
+                background: "#1a1a1a",
+                borderRadius: 12,
+                padding: 16,
+                color: "#fff",
+              }}
+            >
+              <img
+                src={c.img}
+                alt={c.title}
                 style={{
-                  background: "#1a1a1a",
-                  borderRadius: 12,
-                  padding: 16,
-                  color: "#fff",
+                  width: "100%",
+                  height: 180,
+                  borderRadius: 10,
+                  objectFit: "contain",
+                  background: "#fff",
+                  marginBottom: 12,
+                  cursor: "pointer",
+                }}
+                onClick={() => setSelectedCert(c)}
+              />
+
+              <strong style={{ fontSize: 16 }}>
+                {c.title}
+              </strong>
+
+              <div
+                style={{
+                  fontSize: 13,
+                  color: "#bbb",
+                  marginTop: 5,
                 }}
               >
-                <img
-                  src={c.img}
-                  alt={c.title}
-                  style={{
-                    width: "100%",
-                    height: 160,
-                    borderRadius: 10,
-                    objectFit: "cover",
-                    marginBottom: 12,
-                  }}
-                />
-                <strong style={{ fontSize: 16 }}>{c.title}</strong>
-                <div className="muted" style={{ fontSize: 13, color: "#bbb" }}>
-                  {c.org} • {c.date}
-                </div>
+                {c.org}
+              </div>
 
-                <div style={{ marginTop: 12 }}>
-                  <button
-                    className="btn"
-                    onClick={() => setSelectedCert(c)}
-                    style={{
-                      background: "#007bff",
-                      border: "none",
-                      color: "white",
-                      borderRadius: 6,
-                      padding: "6px 14px",
-                      cursor: "pointer",
-                    }}
-                  >
-                    View
-                  </button>
-                </div>
-              </motion.div>
-            ))}
-          </AnimatePresence>
+              <div
+                style={{
+                  fontSize: 13,
+                  color: "#999",
+                  marginTop: 4,
+                }}
+              >
+                {c.date}
+              </div>
+
+              <div
+                style={{
+                  color: c.achievement.includes("Winner")
+                    ? "#ffc107"
+                    : "#4da3ff",
+                  fontSize: 14,
+                  fontWeight: 600,
+                  marginTop: 8,
+                }}
+              >
+                {c.achievement}
+              </div>
+
+              <button
+                className="btn"
+                onClick={() => setSelectedCert(c)}
+                style={{
+                  background: "#007bff",
+                  border: "none",
+                  color: "white",
+                  borderRadius: 6,
+                  padding: "7px 16px",
+                  cursor: "pointer",
+                  marginTop: 12,
+                }}
+              >
+                View Certificate
+              </button>
+            </motion.div>
+          ))}
         </div>
       </div>
 
-      {/* Modal Preview */}
+      {/* Certificate Preview Modal */}
       <AnimatePresence>
         {selectedCert && (
           <motion.div
@@ -162,33 +163,50 @@ export default function Certificates() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            onClick={() => setSelectedCert(null)}
             style={{
               position: "fixed",
-              top: 0,
-              left: 0,
-              right: 0,
-              bottom: 0,
-              background: "rgba(0,0,0,0.8)",
+              inset: 0,
+              background: "rgba(0,0,0,0.9)",
               display: "flex",
               justifyContent: "center",
               alignItems: "center",
               zIndex: 1000,
+              padding: 20,
             }}
-            onClick={() => setSelectedCert(null)}
           >
+            <button
+              onClick={() => setSelectedCert(null)}
+              style={{
+                position: "absolute",
+                top: 20,
+                right: 25,
+                background: "#222",
+                color: "#fff",
+                border: "none",
+                borderRadius: "50%",
+                width: 42,
+                height: 42,
+                cursor: "pointer",
+              }}
+            >
+              <X size={24} />
+            </button>
+
             <motion.img
               src={selectedCert.img}
               alt={selectedCert.title}
-              initial={{ scale: 0.8 }}
+              initial={{ scale: 0.85 }}
               animate={{ scale: 1 }}
-              exit={{ scale: 0.8 }}
-              style={{
-                maxWidth: "90%",
-                maxHeight: "85%",
-                borderRadius: 10,
-                boxShadow: "0 0 25px rgba(255,255,255,0.2)",
-              }}
+              exit={{ scale: 0.85 }}
               onClick={(e) => e.stopPropagation()}
+              style={{
+                maxWidth: "95%",
+                maxHeight: "85vh",
+                objectFit: "contain",
+                borderRadius: 10,
+                background: "#fff",
+              }}
             />
           </motion.div>
         )}

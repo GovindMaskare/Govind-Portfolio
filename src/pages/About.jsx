@@ -1,8 +1,35 @@
+
 import React from "react";
 import { motion } from "framer-motion";
-import { FaUniversity, FaSchool, FaGraduationCap } from "react-icons/fa";
+import {
+  FaUniversity,
+  FaSchool,
+  FaGraduationCap,
+} from "react-icons/fa";
 
 const AboutMe = () => {
+  const cardStyle = {
+    background: "rgba(255,255,255,0.05)",
+    borderRadius: "14px",
+    padding: "1.5rem 2rem",
+    border: "1px solid rgba(255,255,255,0.08)",
+    boxShadow: "0 0 15px rgba(0,255,200,0.05)",
+    display: "flex",
+    alignItems: "center",
+    gap: "1.2rem",
+  };
+
+  const headingStyle = {
+    color: "var(--accent)",
+    marginBottom: "0.4rem",
+    fontSize: "1.25rem",
+  };
+
+  const detailStyle = {
+    color: "rgba(255,255,255,0.75)",
+    marginBottom: "0.2rem",
+  };
+
   return (
     <div
       style={{
@@ -17,7 +44,6 @@ const AboutMe = () => {
         padding: "3rem 1rem",
       }}
     >
-      {/* --- About Me + Education Section --- */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -35,12 +61,13 @@ const AboutMe = () => {
           backdropFilter: "blur(10px)",
         }}
       >
-        {/* --- Header --- */}
+        {/* About Me */}
         <h2
           style={{
             fontSize: "1.9rem",
             marginBottom: "1.2rem",
-            background: "linear-gradient(90deg, var(--accent), var(--accent-2))",
+            background:
+              "linear-gradient(90deg, var(--accent), var(--accent-2))",
             WebkitBackgroundClip: "text",
             color: "transparent",
           }}
@@ -48,7 +75,6 @@ const AboutMe = () => {
           About Me
         </h2>
 
-        {/* --- Description --- */}
         <p
           style={{
             fontSize: "1.1rem",
@@ -56,28 +82,39 @@ const AboutMe = () => {
             marginBottom: "1rem",
           }}
         >
-          Hi, I’m <strong>Kunj Desai</strong> — an aspiring{" "}
-          <strong>Artificial Intelligence Engineer</strong> and{" "}
-          <strong>Machine Learning enthusiast</strong> who loves turning ideas
-          into intelligent systems. I’m deeply fascinated by how data and
-          algorithms can shape the future of healthcare, automation, and
-          creativity in technology.
+          Hi, I'm <strong>Govind Maskare</strong> — a Computer Science
+          Engineering student specializing in{" "}
+          <strong>Artificial Intelligence and Machine Learning</strong>.
+          I'm passionate about building modern web applications, exploring
+          intelligent technologies, and solving real-world problems through code.
         </p>
 
-        <p style={{ fontSize: "1.1rem", color: "rgba(255,255,255,0.8)" }}>
-          Beyond code, I enjoy exploring design, experimenting with motion and
-          interaction, and finding ways to blend{" "}
-          <strong>artistic creativity</strong> with{" "}
-          <strong>technical precision</strong>. My goal is to build solutions
-          that not only perform — but also inspire.
+        <p
+          style={{
+            fontSize: "1.1rem",
+            color: "rgba(255,255,255,0.8)",
+            marginBottom: "1rem",
+          }}
+        >
+          I work with the <strong>MERN Stack</strong> and have hands-on
+          experience building full-stack applications using React.js,
+          Node.js, Express.js, and MongoDB. I also enjoy programming in
+          C++ and strengthening my problem-solving skills through Data
+          Structures and Algorithms.
         </p>
 
-        <p>
-            4th-year B.Tech AI Engineering student with hands-on experience in ML & DL Projects. Proficient in Python, scikitlearn,pytorch,tensorflow and data preprocessing. Seeking internship opportunities to apply skills and contribute to
-            impactful AI solutions.
+        <p
+          style={{
+            fontSize: "1.1rem",
+            color: "rgba(255,255,255,0.8)",
+          }}
+        >
+          I believe in continuous learning and turning ideas into practical
+          solutions. My goal is to grow as a software developer, contribute
+          to impactful projects, and build technology that makes a difference.
         </p>
 
-        {/* --- Education Section --- */}
+        {/* Education */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -104,138 +141,91 @@ const AboutMe = () => {
               gap: "1.2rem",
             }}
           >
-            {/* --- Education Card 1 --- */}
+            {/* B.Tech */}
             <motion.div
               whileHover={{
                 scale: 1.02,
                 boxShadow: "0 0 25px rgba(0,255,200,0.15)",
               }}
               transition={{ duration: 0.3 }}
-              style={{
-                background: "rgba(255,255,255,0.05)",
-                borderRadius: "14px",
-                padding: "1.5rem 2rem",
-                border: "1px solid rgba(255,255,255,0.08)",
-                boxShadow: "0 0 15px rgba(0,255,200,0.05)",
-                display: "flex",
-                alignItems: "center",
-                gap: "1.2rem",
-              }}
+              style={cardStyle}
             >
               <FaUniversity size={40} color="var(--accent)" />
+
               <div>
-                <h4
-                  style={{
-                    color: "var(--accent)",
-                    marginBottom: "0.4rem",
-                    fontSize: "1.25rem",
-                  }}
-                >
-                  B.Tech in Artificial Intelligence and Data Science
+                <h4 style={headingStyle}>
+                  B.Tech in Computer Science and Engineering
+                  (Artificial Intelligence and Machine Learning)
                 </h4>
-                <p
-                  style={{
-                    color: "rgba(255,255,255,0.85)",
-                    marginBottom: "0.2rem",
-                  }}
-                >
-                  <strong>S.C.E.T (Sarvajanik University)</strong> — Surat,
-                  Gujarat
+
+                <p style={detailStyle}>
+                  <strong>G H Raisoni College of Engineering</strong> — Nagpur,
+                  Maharashtra
                 </p>
-                <p style={{ color: "rgba(255,255,255,0.7)" }}>
-                  4th Year (Pursuing) | GPA: 9.0
+
+                <p style={detailStyle}>
+                  Currently Pursuing | CGPA: 8.43
                 </p>
-                <p style={{ color: "rgba(255,255,255,0.7)" }}>2022 – 2026</p>
+
+                <p style={detailStyle}>2023 – 2027</p>
               </div>
             </motion.div>
 
-            {/* --- Education Card 2 --- */}
+            {/* HSC */}
             <motion.div
               whileHover={{
                 scale: 1.02,
                 boxShadow: "0 0 25px rgba(0,255,200,0.15)",
               }}
               transition={{ duration: 0.3 }}
-              style={{
-                background: "rgba(255,255,255,0.05)",
-                borderRadius: "14px",
-                padding: "1.5rem 2rem",
-                border: "1px solid rgba(255,255,255,0.08)",
-                boxShadow: "0 0 15px rgba(0,255,200,0.05)",
-                display: "flex",
-                alignItems: "center",
-                gap: "1.2rem",
-              }}
+              style={cardStyle}
             >
               <FaGraduationCap size={38} color="var(--accent)" />
+
               <div>
-                <h4
-                  style={{
-                    color: "var(--accent)",
-                    marginBottom: "0.4rem",
-                    fontSize: "1.25rem",
-                  }}
-                >
+                <h4 style={headingStyle}>
                   Higher Secondary Education (12th Grade)
                 </h4>
-                <p
-                  style={{
-                    color: "rgba(255,255,255,0.85)",
-                    marginBottom: "0.2rem",
-                  }}
-                >
-                  <strong>R.S.M. Poonawala Experimental School</strong> — Ambika
-                  Niketan, Surat
+
+                <p style={detailStyle}>
+                  <strong>Vidya Niketan Jr. College</strong> — Amgaon,
+                  Maharashtra
                 </p>
-                <p style={{ color: "rgba(255,255,255,0.7)" }}>
-                  Gujarat Board | Percentage: 78%
+
+                <p style={detailStyle}>
+                  Percentage: 80.83%
                 </p>
-                <p style={{ color: "rgba(255,255,255,0.7)" }}>Completed in 2022</p>
+
+                <p style={detailStyle}>Completed in 2023</p>
               </div>
             </motion.div>
 
-            {/* --- Education Card 3 --- */}
+            {/* SSC */}
             <motion.div
               whileHover={{
                 scale: 1.02,
                 boxShadow: "0 0 25px rgba(0,255,200,0.15)",
               }}
               transition={{ duration: 0.3 }}
-              style={{
-                background: "rgba(255,255,255,0.05)",
-                borderRadius: "14px",
-                padding: "1.5rem 2rem",
-                border: "1px solid rgba(255,255,255,0.08)",
-                boxShadow: "0 0 15px rgba(0,255,200,0.05)",
-                display: "flex",
-                alignItems: "center",
-                gap: "1.2rem",
-              }}
+              style={cardStyle}
             >
               <FaSchool size={36} color="var(--accent)" />
+
               <div>
-                <h4
-                  style={{
-                    color: "var(--accent)",
-                    marginBottom: "0.4rem",
-                    fontSize: "1.25rem",
-                  }}
-                >
+                <h4 style={headingStyle}>
                   Secondary Education (10th Grade)
                 </h4>
-                <p
-                  style={{
-                    color: "rgba(255,255,255,0.85)",
-                    marginBottom: "0.2rem",
-                  }}
-                >
-                  <strong>R.S.M. Poonawala Experimental School</strong> — Surat,
-                  Gujarat
+
+                <p style={detailStyle}>
+                  <strong>Vidya Niketan High School</strong> — Amgaon,
+                  Maharashtra
                 </p>
-                <p style={{ color: "rgba(255,255,255,0.7)" }}>
-                  Gujarat Board | Percentage: 69%
+
+                <p style={detailStyle}>
+                  Percentage: 80%
                 </p>
-                <p style={{ color: "rgba(255,255,255,0.7)" }}>Completed in 2020</p>
+
+                <p style={detailStyle}>Completed in 2021</p>
               </div>
             </motion.div>
           </div>
